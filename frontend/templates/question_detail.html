@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Question Detail - DevOverflow{% endblock %}
+
+{% block content %}
+<div id="question-loading" class="flex justify-center py-8">
+    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+</div>
+
+<div id="question-container" class="hidden">
+    <!-- Question will be loaded here -->
+</div>
+
+<div id="answers-section" class="hidden mt-12">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-semibold text-gray-900">
+            <span id="answer-count">0</span> Answers
+        </h2>
+    </div>
+    
+    <div id="answers-container" class="space-y-6">
+        <!-- Answers will be loaded here -->
+    </div>
+
+    <!-- Add Answer Form -->
+    <div id="answer-form-section" class="mt-8 p-6 bg-white rounded-lg shadow-md border">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Your Answer</h3>
+        <form id="answer-form">
+            <div class="mb-4">
+                <label for="answer-body" class="block text-sm font-medium text-gray-700 mb-2">Answer</label>
+                <textarea id="answer-body" name="body" rows="6" 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
+                    placeholder="Write your answer here..." required></textarea>
+            </div>
+            <div class="flex justify-end">
+                <button type="submit" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-secondary transition-colors duration-200 shadow-lg">
+                    <i class="fas fa-reply mr-2"></i>Post Answer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/question_detail.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - DevOverflow{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-blue-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="glassmorphism max-w-md w-full space-y-8 p-8 rounded-2xl backdrop-blur-lg bg-white/30 border border-white/20 shadow-xl">
+        <div>
+            <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-gradient-to-r from-accent to-warning">
+                <i class="fas fa-user-plus text-white"></i>
+            </div>
+            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                Create your account
+            </h2>
+            <p class="mt-2 text-center text-sm text-gray-600">
+                Join the developer community today
+            </p>
+        </div>
+        <form id="register-form" class="mt-8 space-y-6">
+            <div class="space-y-4">
+                <div>
+                    <label for="username" class="sr-only">Username</label>
+                    <input id="username" name="username" type="text" required 
+                        class="glass-input relative block w-full px-4 py-3 border border-white/20 placeholder-gray-500 text-gray-900 rounded-lg backdrop-blur-sm bg-white/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200"
+                        placeholder="Username">
+                </div>
+                <div>
+                    <label for="email" class="sr-only">Email</label>
+                    <input id="email" name="email" type="email" required 
+                        class="glass-input relative block w-full px-4 py-3 border border-white/20 placeholder-gray-500 text-gray-900 rounded-lg backdrop-blur-sm bg-white/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200"
+                        placeholder="Email address">
+                </div>
+                <div>
+                    <label for="password" class="sr-only">Password</label>
+                    <input id="password" name="password" type="password" required 
+                        class="glass-input relative block w-full px-4 py-3 border border-white/20 placeholder-gray-500 text-gray-900 rounded-lg backdrop-blur-sm bg-white/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200"
+                        placeholder="Password">
+                </div>
+                <div>
+                    <label for="password_confirm" class="sr-only">Confirm Password</label>
+                    <input id="password_confirm" name="password_confirm" type="password" required 
+                        class="glass-input relative block w-full px-4 py-3 border border-white/20 placeholder-gray-500 text-gray-900 rounded-lg backdrop-blur-sm bg-white/50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200"
+                        placeholder="Confirm Password">
+                </div>
+            </div>
+
+            <div>
+                <button type="submit" 
+                    class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-gradient-to-r from-accent to-warning hover:from-warning hover:to-accent focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent transition-all duration-200 shadow-lg transform hover:scale-105">
+                    <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                        <i class="fas fa-user-plus text-accent-light group-hover:text-accent-dark"></i>
+                    </span>
+                    Create Account
+                </button>
+            </div>
+
+            <div class="text-center">
+                <span class="text-sm text-gray-600">
+                    Already have an account?
+                    <a href="/login/" class="font-medium text-accent hover:text-warning transition-colors duration-200">
+                        Sign in here
+                    </a>
+                </span>
+            </div>
+        </form>
+
+        <div id="register-message" class="mt-4 p-4 rounded-lg hidden"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/register.js' %}"></script>
+{% endblock %}

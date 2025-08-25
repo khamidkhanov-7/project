@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - DevOverflow{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-8">
+    <div>
+        <h1 class="text-3xl font-bold text-gray-900">Latest Questions</h1>
+        <p class="text-gray-600 mt-2">Find answers to your coding questions</p>
+    </div>
+    <a href="/ask/" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-secondary transition-colors duration-200 shadow-lg">
+        <i class="fas fa-plus mr-2"></i>Ask Question
+    </a>
+</div>
+
+<div id="questions-loading" class="flex justify-center py-8">
+    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+</div>
+
+<div id="questions-container" class="hidden space-y-6">
+    <!-- Questions will be loaded here -->
+</div>
+
+<div id="pagination" class="flex justify-center mt-8">
+    <!-- Pagination will be loaded here -->
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

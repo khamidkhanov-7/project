@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - DevOverflow{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-purple-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="glassmorphism max-w-md w-full space-y-8 p-8 rounded-2xl backdrop-blur-lg bg-white/30 border border-white/20 shadow-xl">
+        <div>
+            <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-gradient-to-r from-primary to-secondary">
+                <i class="fas fa-user text-white"></i>
+            </div>
+            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                Sign in to your account
+            </h2>
+            <p class="mt-2 text-center text-sm text-gray-600">
+                Welcome back to the developer community
+            </p>
+        </div>
+        <form id="login-form" class="mt-8 space-y-6">
+            <div class="space-y-4">
+                <div>
+                    <label for="username" class="sr-only">Username</label>
+                    <input id="username" name="username" type="text" required 
+                        class="glass-input relative block w-full px-4 py-3 border border-white/20 placeholder-gray-500 text-gray-900 rounded-lg backdrop-blur-sm bg-white/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                        placeholder="Username">
+                </div>
+                <div>
+                    <label for="password" class="sr-only">Password</label>
+                    <input id="password" name="password" type="password" required 
+                        class="glass-input relative block w-full px-4 py-3 border border-white/20 placeholder-gray-500 text-gray-900 rounded-lg backdrop-blur-sm bg-white/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                        placeholder="Password">
+                </div>
+            </div>
+
+            <div>
+                <button type="submit" 
+                    class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-200 shadow-lg transform hover:scale-105">
+                    <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                        <i class="fas fa-lock text-primary-light group-hover:text-primary-dark"></i>
+                    </span>
+                    Sign in
+                </button>
+            </div>
+
+            <div class="text-center">
+                <span class="text-sm text-gray-600">
+                    Don't have an account?
+                    <a href="/register/" class="font-medium text-primary hover:text-secondary transition-colors duration-200">
+                        Sign up here
+                    </a>
+                </span>
+            </div>
+        </form>
+
+        <div id="login-message" class="mt-4 p-4 rounded-lg hidden"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/login.js' %}"></script>
+{% endblock %}
